@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10110f"><title>DAYMARK — Keep your word.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#10110f;--panel:#181a17;--panel2:#20231e;--line:#30342d;--text:#f0f0e9;--muted:#92978b;--lime:#d5f36a;--red:#f17c70;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}
+.shell{max-width:1120px;margin:auto;padding:24px 24px 100px}.top{display:flex;justify-content:space-between;align-items:center;padding:12px 0 28px;border-bottom:1px solid var(--line)}
+.brand{font:800 19px Manrope;letter-spacing:2px}.brand span{color:var(--lime)}.date{font:12px 'DM Mono';color:var(--muted);letter-spacing:.5px}
+.hero{padding:38px 0 28px;display:flex;justify-content:space-between;align-items:end;gap:24px}.eyebrow{font:11px 'DM Mono';color:var(--lime);letter-spacing:2px;text-transform:uppercase}.hero h1{font:700 clamp(34px,6vw,58px)/1.05 Manrope;letter-spacing:-2.5px;margin:12px 0 10px}.hero p{margin:0;color:var(--muted);font-size:14px}.streak{min-width:170px;background:var(--lime);color:#171a11;border-radius:16px;padding:17px 20px}.streak small{font:11px 'DM Mono';text-transform:uppercase;letter-spacing:1px}.streak strong{display:block;font:800 42px Manrope;line-height:1.2}.streak span{font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 30px}.stat{background:var(--panel);border:1px solid var(--line);padding:16px 18px;border-radius:14px}.stat label{font:10px 'DM Mono';color:var(--muted);letter-spacing:1px;text-transform:uppercase}.stat b{display:block;font:700 25px Manrope;margin-top:8px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}.section-head h2{font:700 19px Manrope;margin:0}.section-head small{color:var(--muted);font:11px 'DM Mono'}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:10px;font-size:12px;font-weight:600}.btn.primary{background:var(--lime);color:#171a11;border-color:var(--lime)}.btn:hover{filter:brightness(1.1)}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.goal-list{display:grid;gap:10px}.goal{border:1px solid var(--line);background:#1d201b;border-radius:14px;padding:15px;display:grid;grid-template-columns:1fr auto;gap:10px}.goal h3{margin:0 0 5px;font:600 15px Manrope}.goal p{margin:0;color:var(--muted);font-size:12px}.goal-actions{display:flex;align-items:center;gap:7px}.mini{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 9px;font-size:11px}.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.check{width:22px;height:22px;border:1px solid #62695a;border-radius:7px;background:transparent;color:#171a11;flex:none}.check.done{background:var(--lime);border-color:var(--lime)}.task-title{font-size:13px;flex:1}.task-title.done{text-decoration:line-through;color:var(--muted)}.task-sub{font:10px 'DM Mono';color:var(--muted);display:block;margin-top:4px}.empty{color:var(--muted);font-size:13px;padding:18px 0}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:15px}.day{text-align:center;padding:10px 2px;border-radius:10px;background:#20231e;border:1px solid var(--line)}.day span{display:block;color:var(--muted);font:10px 'DM Mono';margin-bottom:8px}.day b{display:block;font-size:12px}.day.hit{background:#303c1e;border-color:#586b2b}.day.hit b{color:var(--lime)}.day.today{outline:1px solid var(--lime)}
+.notice{margin-top:16px;padding:13px 14px;border-radius:12px;background:#24271f;color:var(--muted);font-size:12px;line-height:1.5}.notice strong{color:var(--text)}.notice.warning{border:1px solid #6d3933;color:#e4a39c}.progress{height:5px;background:#34382f;border-radius:8px;margin-top:12px;overflow:hidden}.progress i{display:block;height:100%;background:var(--lime);width:0;transition:width .2s}
+.modal-bg{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-bg.show{display:flex}.modal{width:min(440px,100%);background:#1b1e19;border:1px solid var(--line);border-radius:18px;padding:22px}.modal h2{font:700 20px Manrope;margin:0 0 18px}.field{display:block;margin:13px 0}.field span{display:block;color:var(--muted);font:10px 'DM Mono';text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}.field input,.field textarea{width:100%;border:1px solid var(--line);background:#11130f;color:var(--text);padding:12px;border-radius:10px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--lime)}.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.bottom{margin-top:25px;color:#666d60;font:10px 'DM Mono';text-align:center;letter-spacing:.7px}
+@media(max-width:720px){.shell{padding:16px 16px 90px}.hero{align-items:start;flex-direction:column}.streak{width:100%;display:flex;align-items:center;justify-content:space-between}.streak strong{font-size:34px}.stats{gap:7px}.stat{padding:12px}.stat b{font-size:21px}.grid{grid-template-columns:1fr}.panel{padding:16px}.top{padding-bottom:18px}}
+</style></head>
+<body><main class="shell">
+<header class="top"><div class="brand">DAY<span>/</span>MARK</div><div class="date" id="todayLabel"></div></header>
+<section class="hero"><div><div class="eyebrow">Your word. Your standard.</div><h1>Make today<br>count.</h1><p>Small promises. Kept daily. No shortcuts.</p></div><div class="streak"><div><small>Current streak</small><strong id="streak">0</strong><span>consecutive days</span></div><div style="font-size:26px">✳</div></div></section>
+<section class="stats"><div class="stat"><label>Active goals</label><b id="goalCount">0</b></div><div class="stat"><label>Today's progress</label><b id="progressText">0%</b><div class="progress"><i id="progressBar"></i></div></div><div class="stat"><label>Best streak</label><b id="bestStreak">0 days</b></div></section>
+<div class="grid"><section><div class="section-head"><h2>Your goals</h2><button class="btn primary" id="addGoal">+ Add goal</button></div><div class="panel"><div class="goal-list" id="goalList"></div></div>
+<div class="section-head"><h2>Daily commitments</h2><small id="taskDate"></small></div><div class="panel"><div id="taskList"></div><div style="margin-top:12px"><button class="btn" id="addTask">+ Add daily task</button></div></div></section>
+<aside><div class="section-head"><h2>Consistency</h2><small>LAST 7 DAYS</small></div><div class="panel"><div style="font:11px 'DM Mono';color:var(--muted)">DAILY CHECK-IN RECORD</div><div class="week" id="week"></div><div class="notice" id="statusNote"><strong>Start with one promise.</strong><br>Complete every commitment today to protect your streak.</div></div>
+<div class="section-head"><h2>The rule</h2></div><div class="panel"><div class="eyebrow">Strict mode · Always on</div><p style="font:600 15px Manrope;line-height:1.5;margin:12px 0 8px">Miss one calendar day. Streak returns to zero.</p><p style="font-size:12px;color:var(--muted);line-height:1.6;margin:0">A day counts only when all your daily commitments are complete. No freeze days, no streak repair, no backdating. Your goals and history stay saved.</p></div></aside></div>
+<div class="bottom">BUILT FOR CONSISTENCY · DATA STAYS ON THIS DEVICE</div>
+</main>
+<div class="modal-bg" id="modalBg"><div class="modal"><h2 id="modalTitle">Add a goal</h2><form id="entryForm"><label class="field"><span id="nameLabel">Goal name</span><input id="entryName" maxlength="70" required placeholder="e.g. Learn Python"></label><label class="field"><span>Description (optional)</span><textarea id="entryDesc" rows="2" maxlength="150" placeholder="Why does this matter?"></textarea></label><div class="modal-foot"><button type="button" class="btn" id="cancel">Cancel</button><button class="btn primary" type="submit">Save</button></div></form></div></div>
+<script>
+const KEY='daymark.v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{goals:[],tasks:[],checks:{},best:0};
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const keyOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=keyOf(new Date());
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function isDayDone(day){return data.tasks.length>0&&data.tasks.every(t=>data.checks[day]?.includes(t.id))}
+function streakInfo(){
+ let s=0, cursor=new Date(); cursor.setHours(0,0,0,0);
+ // Today may still be in progress; in that case count the completed run ending yesterday.
+ if(!isDayDone(keyOf(cursor))) cursor.setDate(cursor.getDate()-1);
+ for(let i=0;i<500;i++){let day=keyOf(cursor);if(!isDayDone(day))break;s++;cursor.setDate(cursor.getDate()-1)}
+ return s;
+}
+function dayDone(){return isDayDone(today)}
+function render(){
+ const now=new Date();$('todayLabel').textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'short',year:'numeric'}).toUpperCase();$('taskDate').textContent=today;
+ $('goalCount').textContent=data.goals.length;
+ const completed=(data.checks[today]||[]).filter(id=>data.tasks.some(t=>t.id===id)).length;
+ const pct=data.tasks.length?Math.round(completed/data.tasks.length*100):0;
+ $('progressText').textContent=pct+'%';$('progressBar').style.width=pct+'%';
+ const streak=streakInfo();data.best=Math.max(data.best||0,streak);$('streak').textContent=streak;$('bestStreak').textContent=(data.best||0)+' days';
+ $('goalList').innerHTML=data.goals.length?'':'<div class="empty">No goals yet. Decide what matters and add your first one.</div>';
+ data.goals.forEach(g=>{let el=document.createElement('div');el.className='goal';el.innerHTML=`<div><h3></h3><p></p></div><div class="goal-actions"><button class="mini" data-del="${g.id}">Remove</button></div>`;el.querySelector('h3').textContent=g.name;el.querySelector('p').textContent=g.desc||'A goal worth showing up for.';$('goalList').append(el)});
+ $('taskList').innerHTML=data.tasks.length?'':'<div class="empty">No daily commitments. Add one small action to begin.</div>';
+ data.tasks.forEach(t=>{let done=(data.checks[today]||[]).includes(t.id);let el=document.createElement('div');el.className='task';el.innerHTML=`<button class="check ${done?'done':''}" data-check="${t.id}" aria-label="Toggle task">${done?'✓':''}</button><div class="task-title ${done?'done':''}"></div><button class="mini" data-taskdel="${t.id}">×</button>`;el.querySelector('.task-title').textContent=t.name;$('taskList').append(el)});
+ let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);days.push(d)}
+ $('week').innerHTML='';days.forEach(d=>{let k=keyOf(d),hit=isDayDone(k);let el=document.createElement('div');el.className='day '+(hit?'hit ':'')+(k===today?'today':'');el.innerHTML=`<span>${d.toLocaleDateString('en',{weekday:'short'}).toUpperCase()}</span><b>${hit?'✓':d.getDate()}</b>`;$('week').append(el)});
+ let note=$('statusNote');if(!data.tasks.length){note.className='notice';note.innerHTML='<strong>Build your system.</strong><br>Add daily commitments. A streak begins once you complete them all.'}
+ else if(dayDone()){note.className='notice';note.innerHTML='<strong>Today is secured.</strong><br>You kept every commitment. Come back tomorrow and do it again.'}
+ else {note.className='notice'+(streak>0?'':' warning');note.innerHTML=`<strong>${completed} of ${data.tasks.length} completed.</strong><br>${streak>0?'Finish every commitment today to keep your streak alive.':'Complete all commitments today to start your streak.'}`}
+ localStorage.setItem(KEY,JSON.stringify(data));
+}
+let mode='goal';
+function openModal(m){mode=m;$('modalTitle').textContent=m==='goal'?'Add a goal':'Add a daily commitment';$('nameLabel').textContent=m==='goal'?'Goal name':'Daily task';$('entryName').value='';$('entryDesc').value='';$('modalBg').classList.add('show');$('entryName').focus()}
+$('addGoal').onclick=()=>openModal('goal');$('addTask').onclick=()=>openModal('task');$('cancel').onclick=()=>$('modalBg').classList.remove('show');
+$('entryForm').onsubmit=e=>{e.preventDefault();let name=$('entryName').value.trim();if(!name)return;let id=crypto.randomUUID();if(mode==='goal')data.goals.push({id,name,desc:$('entryDesc').value.trim()});else data.tasks.push({id,name});$('modalBg').classList.remove('show');save()};
+document.addEventListener('click',e=>{
+ let c=e.target.closest('[data-check]');if(c){let id=c.dataset.check;data.checks[today]??=[];let arr=data.checks[today];data.checks[today]=arr.includes(id)?arr.filter(x=>x!==id):[...arr,id];if(dayDone())data.best=Math.max(data.best||0,streakInfo());save()}
+ let d=e.target.closest('[data-del]');if(d){if(confirm('Remove this goal?')){data.goals=data.goals.filter(x=>x.id!==d.dataset.del);save()}}
+ let td=e.target.closest('[data-taskdel]');if(td){if(confirm('Remove this daily commitment?')){let id=td.dataset.taskdel;data.tasks=data.tasks.filter(x=>x.id!==id);Object.keys(data.checks).forEach(k=>data.checks[k]=data.checks[k].filter(x=>x!==id));save()}}
+});
+render();
+</script></body></html>
