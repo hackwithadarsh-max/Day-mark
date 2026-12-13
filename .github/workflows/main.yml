@@ -1,0 +1,69 @@
+
+name: Build DAYMARK APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare web application
+        run: |
+          mkdir -p www
+          if [ -f index.html ]; then
+            cp index.html www/index.html
+          elif [ -f daymark-goal-tracker.html ]; then
+            cp daymark-goal-tracker.html www/index.html
+          else
+            FILE=$(find . -maxdepth 2 -name '*.html' -not -path './.git/*' | head -n 1)
+            if [ -z "$FILE" ]; then
+              echo "No HTML file found"
+              exit 1
+            fi
+            cp "$FILE" www/index.html
+          fi
+
+      - name: Install Capacitor
+        run: |
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+
+      - name: Configure Capacitor
+        run: |
+          npx cap init DAYMARK com.adarsh.daymark --web-dir www
+          npx cap add android
+          npx cap sync android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DAYMARK-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
